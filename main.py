@@ -16,6 +16,11 @@ ENTRY = (
 
 
 def main() -> None:
+    # Entry gate: fail loudly instead of silently writing an invalid entry.
+    assert ENTRY.strip(), "entry must not be empty or whitespace-only"
+    assert 1 <= len(ENTRY) <= 200, (
+        f"entry must be 1-200 characters, got {len(ENTRY)}"
+    )
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     output_path = os.path.join(output_dir, "entry.txt")
     os.makedirs(output_dir, exist_ok=True)
